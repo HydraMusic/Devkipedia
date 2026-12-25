@@ -1,0 +1,8 @@
+/index.html
+  Cache-Control: no-cache, must-revalidate
+
+/lenguajes.json
+  Cache-Control: no-cache, must-revalidate
+
+/database/lenguajes.json
+  Cache-Control: no-cache, must-revalidate

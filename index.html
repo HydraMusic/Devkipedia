@@ -163,7 +163,23 @@
     // Función para cargar los datos desde la subcarpeta database
     async function loadDatabase() {
         try {
-            const response = await fetch('database/lenguajes.json');
+            const urls = [
+                `database/lenguajes.json?v=${Date.now()}`,
+                `lenguajes.json?v=${Date.now()}`
+            ];
+            let response = null;
+            for (const url of urls) {
+                try {
+                    const res = await fetch(url, { cache: 'no-store' });
+                    if (res.ok) {
+                        response = res;
+                        break;
+                    }
+                } catch (_) {}
+            }
+            if (!response) {
+                throw new Error('No se pudo cargar lenguajes.json');
+            }
             if (!response.ok) throw new Error('No se pudo cargar el archivo JSON');
             
             db = await response.json();
