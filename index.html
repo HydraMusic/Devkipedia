@@ -120,6 +120,17 @@
             color: #cbd5e1;
             flex-grow: 1;
         }
+        .description strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+        .description code {
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid var(--border);
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-size: 0.85em;
+        }
         pre {
             background: #000;
             padding: 15px;
@@ -181,7 +192,7 @@
                 throw new Error('No se pudo cargar lenguajes.json');
             }
             if (!response.ok) throw new Error('No se pudo cargar el archivo JSON');
-            
+
             db = await response.json();
             const total = Object.keys(db).length;
             document.getElementById('count').innerText = `${total} Lenguajes Disponibles`;
@@ -196,11 +207,21 @@
         }
     }
 
+    // Formateador ligero de Markdown para descripciones (negrita, cursiva, código inline y saltos)
+    function renderMarkdown(text = "") {
+        let html = escapeHTML(String(text));
+        html = html.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+        html = html.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+        html = html.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+        html = html.replace(/\r?\n/g, '<br>');
+        return html;
+    }
+
     // Función para renderizar las tarjetas en el grid
     function render(items) {
         const grid = document.getElementById('main-grid');
         grid.innerHTML = '';
-        
+
         const keys = Object.keys(items);
         if (keys.length === 0) {
             grid.innerHTML = '<div class="no-results">No se encontraron coincidencias en DevKiPedia.</div>';
@@ -211,15 +232,16 @@
             const data = items[name];
             const card = document.createElement('div');
             card.className = 'card';
-            
-            const tagsHTML = data.tags.map(t => `<span class="tag">${t}</span>`).join('');
-            
+
+            const tags = Array.isArray(data.tags) ? data.tags : [];
+            const tagsHTML = tags.map(t => `<span class="tag">${escapeHTML(String(t))}</span>`).join('');
+
             card.innerHTML = `
-                <h2>${name}</h2>
+                <h2>${escapeHTML(String(name))}</h2>
                 <div class="tags">${tagsHTML}</div>
-                <div class="description">${data.desc.replace(/\n/g, '<br>')}</div>
+                <div class="description">${renderMarkdown(data.desc)}</div>
                 <strong>Ejemplo de código:</strong>
-                <pre><code>${escapeHTML(data.code)}</code></pre>
+                <pre><code>${escapeHTML(String(data.code || ''))}</code></pre>
             `;
             grid.appendChild(card);
         });
@@ -229,11 +251,13 @@
     document.getElementById('search').addEventListener('input', (e) => {
         const query = e.target.value.toLowerCase();
         const filtered = {};
-        
+
         for (const [name, data] of Object.entries(db)) {
+            const tags = Array.isArray(data.tags) ? data.tags : [];
+            const desc = String(data.desc || '');
             const matchName = name.toLowerCase().includes(query);
-            const matchTags = data.tags.some(t => t.toLowerCase().includes(query));
-            const matchDesc = data.desc.toLowerCase().includes(query);
+            const matchTags = tags.some(t => String(t).toLowerCase().includes(query));
+            const matchDesc = desc.toLowerCase().includes(query);
 
             if (matchName || matchTags || matchDesc) {
                 filtered[name] = data;
@@ -242,9 +266,9 @@
         render(filtered);
     });
 
-    // Utilidad para evitar que el código rompa el HTML
+    // Utilidad para evitar que el código o los datos rompan el HTML
     function escapeHTML(str) {
-        return str.replace(/[&<>"']/g, m => ({
+        return String(str).replace(/[&<>"']/g, m => ({
             '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
         }[m]));
     }
