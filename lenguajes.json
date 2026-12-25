@@ -1,0 +1,661 @@
+{
+    "Rust": {
+        "tags": ["Sistemas", "Seguridad", "Rápido"],
+        "desc": "Creado por Mozilla y ahora gestionado por la Fundación Rust. Es un lenguaje compilado que compite directamente con C++.\n\n**Funcionamiento:** Su innovación es el sistema de 'Ownership' y 'Borrowing', que permite gestionar la memoria sin un recolector de basura (GC) y sin riesgo de errores de acceso ilegal a memoria.\n\n**Uso:** Infraestructura crítica, motores de búsqueda y la nueva generación del kernel de Linux.",
+        "code": "fn main() {\n    let s = String::from(\"Seguridad total\");\n    println!(\"{}\", s);\n}",
+        "lang": "rust"
+    },
+    "Kotlin": {
+        "tags": ["Android", "JVM", "Interoperable"],
+        "desc": "Desarrollado por JetBrains. Nació para corregir las deficiencias de Java manteniendo la compatibilidad total con él.\n\n**Funcionamiento:** Se compila a bytecode de la JVM pero añade características modernas como funciones de extensión, seguridad contra nulos (Null Safety) y corrutinas para programación asíncrona.\n\n**Uso:** Desarrollo oficial de Android y servicios de backend modernos.",
+        "code": "fun main() {\n    val msg: String? = null\n    println(msg ?: \"Valor por defecto\")\n}",
+        "lang": "kotlin"
+    },
+    "Swift": {
+        "tags": ["Apple", "iOS", "Performance"],
+        "desc": "El sustituto moderno de Objective-C creado por Apple. Es rápido, seguro y fomenta patrones de diseño interactivos.\n\n**Funcionamiento:** Utiliza el compilador LLVM y un sistema de conteo de referencias automático (ARC). Es significativamente más rápido que Python pero igual de fácil de leer.\n\n**Uso:** Todas las apps modernas de iPhone, Mac, Apple Watch y Vision Pro.",
+        "code": "let score = 100\nprint(\"Tu puntuación es \\(score)\")",
+        "lang": "swift"
+    },
+    "Go": {
+        "tags": ["Google", "Cloud", "Simple"],
+        "desc": "También llamado Golang, fue diseñado para la simplicidad y la velocidad de compilación en entornos de red masivos.\n\n**Funcionamiento:** Implementa un modelo de concurrencia basado en canales y 'goroutines', que son hilos ligeros gestionados por el runtime de Go, no por el SO.\n\n**Uso:** Docker, Kubernetes, microservicios y herramientas de infraestructura de nube.",
+        "code": "package main\nimport \"fmt\"\nfunc main() { fmt.Println(\"Hola Go\") }",
+        "lang": "go"
+    },
+    "Dart": {
+        "tags": ["Mobile", "Flutter", "UI"],
+        "desc": "Originalmente pensado para reemplazar a JS, encontró su éxito total como el lenguaje detrás del framework Flutter.\n\n**Funcionamiento:** Ofrece compilación JIT (Just-in-Time) para desarrollo rápido y AOT (Ahead-of-Time) para máxima velocidad en la ejecución final de la app.\n\n**Uso:** Aplicaciones móviles multiplataforma de alto rendimiento.",
+        "code": "void main() => print('Dart es genial');",
+        "lang": "dart"
+    },
+    "Julia": {
+        "tags": ["Ciencia", "Matemáticas", "Rápido"],
+        "desc": "Diseñado para computación científica y numérica de alto rendimiento.\n\n**Funcionamiento:** Utiliza compilación JIT basada en LLVM para ofrecer una velocidad cercana a C, manteniendo la flexibilidad de lenguajes como Python.\n\n**Uso:** Análisis de datos masivos, física cuántica y aprendizaje automático.",
+        "code": "using Statistics\nprintln(mean([1, 2, 3, 4, 5]))",
+        "lang": "julia"
+    },
+    "TypeScript": {
+        "tags": ["Tipado", "Escalable", "Microsoft"],
+        "desc": "La evolución de JavaScript para proyectos grandes. Añade tipos de datos para evitar errores antes de ejecutar.\n\n**Funcionamiento:** Es un 'superset'. Se transpila a JS estándar para que cualquier navegador lo lea.\n\n**Uso:** Desarrollo de aplicaciones empresariales masivas con React, Angular o NestJS.",
+        "code": "let edad: number = 25;\nconsole.log(edad);",
+        "lang": "typescript"
+    },
+    "Python": {
+        "tags": ["Scripting", "Versátil", "Limpio"],
+        "desc": "Lenguaje interpretado de alto nivel famoso por su sintaxis que parece inglés.\n\n**Funcionamiento:** Ejecuta sobre un intérprete (CPython). Se enfoca en la productividad del programador sobre la velocidad pura.\n\n**Uso:** Web (Django), automatización de servidores y ciencia de datos.",
+        "code": "print([x for x in range(10) if x % 2 == 0])",
+        "lang": "python"
+    },
+    "C++": {
+        "tags": ["Performance", "OOP", "Juegos"],
+        "desc": "Evolución de C que añade clases y plantillas, permitiendo software complejo sin perder velocidad.\n\n**Funcionamiento:** Compila a código binario puro. Es multiparadigma (puedes programar como en C o con objetos modernos).\n\n**Uso:** Chrome, Photoshop, navegadores y motores de juegos (AAA).",
+        "code": "std::cout << \"Hola desde el motor\";",
+        "lang": "cpp"
+    },
+    "R": {
+        "tags": ["Estadística", "Data Science", "Gráficos"],
+        "desc": "Es el lenguaje estándar para el análisis estadístico profesional.\n\n**Funcionamiento:** Basado en el lenguaje S, está diseñado específicamente para la manipulación de datos, cálculo y visualización gráfica de alta calidad.\n\n**Uso:** Bioinformática, investigación académica, modelos econométricos y minería de datos masiva.",
+        "code": "data <- c(1, 5, 2, 8)\nsummary(data)\nplot(data)",
+        "lang": "r"
+    }, 
+    "Assembly (x86)": {
+        "tags": ["CPU", "Binario", "Máximo Control"],
+        "desc": "Representación humana de los códigos de operación binarios que entiende el procesador Intel/AMD.\n\n**Funcionamiento:** Cada línea de código corresponde casi exactamente a una instrucción del procesador (mover datos, sumar, comparar).\n\n**Uso:** Optimización extrema, ingeniería inversa y arranque de sistemas (BIOS).",
+        "code": "mov eax, 1\nint 0x80",
+        "lang": "asm6502"
+    },
+    "Solidity": {
+        "tags": ["Blockchain", "Ethereum", "Contratos"],
+        "desc": "Lenguaje orientado a objetos para escribir contratos inteligentes (Smart Contracts).\n\n**Funcionamiento:** Se compila a bytecode que se ejecuta en la Ethereum Virtual Machine (EVM).\n\n**Uso:** Creación de DApps, tokens (ERC-20) y finanzas descentralizadas (DeFi).",
+        "code": "contract Simple { string val = \"Hi\"; }",
+        "lang": "solidity"
+    },
+    "Prolog": {
+        "tags": ["Lógica", "IA-Clásica", "Declarativo"],
+        "desc": "Programming in Logic. Es el lenguaje más famoso de la programación lógica.\n\n**Funcionamiento:** En lugar de escribir algoritmos paso a paso, defines 'hechos' y 'reglas'. El motor de Prolog utiliza un algoritmo de unificación y búsqueda hacia atrás para responder consultas.\n\n**Uso:** Sistemas expertos, procesamiento de lenguaje natural y bases de datos lógicas.",
+        "code": "padre(juan, maria). \n?- padre(juan, X).",
+        "lang": "prolog"
+    },
+    "JavaScript": {
+        "tags": ["Frontend", "Backend", "Event-Driven"],
+        "desc": "El lenguaje más utilizado en el planeta. Creado por Brendan Eich en solo 10 días.\n\n**Funcionamiento:** Utiliza motores como V8 (Chrome) para compilar JS a código máquina al vuelo. Se basa en un ciclo de eventos (Event Loop) asíncrono.\n\n**Uso:** Todo el frontend de la web y el backend con Node.js.",
+        "code": "setTimeout(() => console.log(\"Hola\"), 1000);",
+        "lang": "javascript"
+    },
+    "PHP": {
+        "tags": ["Backend", "Web-Server", "Clásico"],
+        "desc": "Hypertext Preprocessor. El motor que impulsó la revolución de la web dinámica.\n\n**Funcionamiento:** Se ejecuta en el servidor. El intérprete procesa el código PHP y devuelve solo HTML al navegador.\n\n**Uso:** WordPress, Laravel, Symfony y sistemas de e-commerce.",
+        "code": "<?php echo \"Hoy es \" . date(\"l\"); ?>",
+        "lang": "php"
+    },
+    "Ruby": {
+        "tags": ["Startups", "Rails", "OOP"],
+        "desc": "Un lenguaje donde todo es un objeto, diseñado para ser expresivo y divertido de escribir.\n\n**Funcionamiento:** Muy dinámico. Permite 'metaprogramación', es decir, código que escribe o modifica código en tiempo de ejecución.\n\n**Uso:** Desarrollo rápido de prototipos con Ruby on Rails.",
+        "code": "3.times { puts \"Hola Ruby!\" }",
+        "lang": "ruby"
+    },
+    "MATLAB": {
+        "tags": ["Ingeniería", "Matemáticas", "Matrices"],
+        "desc": "Matrix Laboratory. Es un entorno de cálculo numérico y lenguaje de programación propietario.\n\n**Funcionamiento:** Optimizado para el álgebra lineal y el cálculo matricial. Todo en MATLAB es tratado como una matriz.\n\n**Uso:** Ingeniería aeroespacial, procesamiento de imágenes y sistemas de control.",
+        "code": "A = [1 2; 3 4];\nB = inv(A);\ndisp(B);",
+        "lang": "matlab"
+    },
+    "PL/SQL": {
+        "tags": ["Oracle", "DB", "Procedural"],
+        "desc": "Extensión de SQL creada por Oracle para añadir estructuras de control (bucles, variables, excepciones).\n\n**Funcionamiento:** El código se ejecuta directamente dentro del motor de la base de datos.\n\n**Uso:** Lógica de negocio pesada en bancos y grandes corporaciones.",
+        "code": "BEGIN\n  DBMS_OUTPUT.PUT_LINE('Hola DB');\nEND;",
+        "lang": "plsql"
+    },
+    "COBOL": {
+        "tags": ["Bancos", "Mainframe", "Legacy"],
+        "desc": "Common Business Oriented Language. Diseñado para procesar registros contables masivos.\n\n**Funcionamiento:** Está optimizado para la precisión decimal (evita errores de redondeo binario).\n\n**Uso:** Sistemas transaccionales de cajeros automáticos y seguridad social.",
+        "code": "DISPLAY 'HOLA MUNDO CONTABLE'.",
+        "lang": "cobol"
+    },
+    "Fortran": {
+        "tags": ["Física", "Científico", "Legacy"],
+        "desc": "Formula Translation. El primer lenguaje de alto nivel de la historia (1957).\n\n**Funcionamiento:** Su compilador está extremadamente optimizado para operaciones matemáticas vectoriales en supercomputadoras.\n\n**Uso:** Predicción del clima y simulaciones astrofísicas.",
+        "code": "program hola\n  print *, \"Hola desde 1957\"\nend program hola",
+        "lang": "fortran"
+    },
+    "Ada": {
+        "tags": ["Seguridad", "Aviones", "Militar"],
+        "desc": "Diseñado para ser el lenguaje más seguro del mundo. Si el código Ada compila, es casi imposible que falle.\n\n**Funcionamiento:** Incluye chequeos de seguridad en tiempo real y tipado extremadamente rígido.\n\n**Uso:** Control de tráfico aéreo y misiles.",
+        "code": "with Ada.Text_IO; use Ada.Text_IO;\nprocedure Hola is begin Put_Line(\"Seguro\"); end;",
+        "lang": "ada"
+    },
+    "Lisp (Common Lisp)": {
+        "tags": ["IA-Clásica", "Recursión", "Macros"],
+        "desc": "List Processing. Trata el código como datos (homoiconicidad).\n\n**Funcionamiento:** Todo es una lista encerrada en paréntesis. Permite crear nuevos lenguajes dentro de él mediante macros.\n\n**Uso:** Investigación en IA y sistemas expertos.",
+        "code": "(print \"Hola Lisp\")",
+        "lang": "lisp"
+    },
+    "Smalltalk": {
+        "tags": ["Objetos-Puro", "GUI", "Innovador"],
+        "desc": "El primer lenguaje puramente orientado a objetos e inventor de las interfaces gráficas modernas.\n\n**Funcionamiento:** Se basa en 'enviar mensajes' entre objetos. El entorno es el propio lenguaje.\n\n**Uso:** Influencia masiva en Java y Ruby.",
+        "code": "Transcript show: 'Hola Objetos'.",
+        "lang": "smalltalk"
+    },
+    "Verilog": {
+        "tags": ["Chips", "Hardware", "HDL"],
+        "desc": "Hardware Description Language. No se 'ejecuta', se utiliza para 'diseñar' circuitos.\n\n**Funcionamiento:** Define cómo se conectan las compuertas lógicas dentro de un chip o procesador.\n\n**Uso:** Diseño de microprocesadores y FPGAs.",
+        "code": "module hola; initial $display(\"Hola Chip\"); endmodule",
+        "lang": "verilog"
+    },
+    "Dylan": {
+        "tags": ["Objetos", "Lisp-descendiente", "Apple-History"],
+        "desc": "Lenguaje creado por Apple para ser una alternativa moderna a C++.\n\n**Funcionamiento:** Orientado a objetos con capacidades de metaprogramación masivas.\n\n**Uso:** Iba a ser el lenguaje del Apple Newton.",
+        "code": "define method hola () print(\"hola\") end;",
+        "lang": "dylan"
+    },
+    "Alice": {
+        "tags": ["3D", "Educativo", "Bloques"],
+        "desc": "Entorno educativo para aprender a programar en un mundo 3D.\n\n**Funcionamiento:** Utiliza una interfaz de arrastrar y soltar para crear historias y animaciones.\n\n**Uso:** Iniciación a la lógica de objetos.",
+        "code": "[Bloques de movimiento 3D]",
+        "lang": "alice"
+    },
+    "Scratch (Blocks)": {
+        "tags": ["Bloques", "MIT", "Educación"],
+        "desc": "El lenguaje visual más popular del mundo para aprender a programar.\n\n**Funcionamiento:** Las piezas de código encajan como LEGO, evitando errores de sintaxis.\n\n**Uso:** Millones de proyectos educativos en todo el mundo.",
+        "code": "[Bloque: Al presionar bandera verde]",
+        "lang": "scratch"
+    },
+    "Machine Code (Binario)": {
+        "tags": ["Origen", "Hardware", "Procesador"],
+        "desc": "El único lenguaje que el procesador entiende realmente: ceros y unos.\n\n**Funcionamiento:** Representa estados de voltaje (encendido/apagado) en los transistores.\n\n**Uso:** Es el destino final de todos los lenguajes.",
+        "code": "01001000 01101111 01101100 01100001",
+        "lang": "binary"
+    }
+},
+
+    "Modula-2": {
+        "tags": ["Sistemas", "Estructurado", "Histórico"],
+        "desc": "Sucesor de Pascal diseñado por Niklaus Wirth.\n\n**Funcionamiento:** Introdujo el concepto de 'módulo' para separar la interfaz de la implementación, facilitando el desarrollo de grandes sistemas.\n\n**Uso:** Sistemas operativos de estaciones de trabajo clásicas y educación.",
+        "code": "MODULE Hola; FROM InOut IMPORT WriteString; BEGIN WriteString('Hola Modula'); END Hola.",
+        "lang": "pascal"
+    },
+    "Oberon": {
+        "tags": ["Minimalista", "Sistemas", "Wirth"],
+        "desc": "Evolución final de la línea Pascal/Modula. Es tanto un lenguaje como un sistema operativo.\n\n**Funcionamiento:** Reduce la complejidad al mínimo absoluto, eliminando características redundantes para garantizar eficiencia extrema.\n\n**Uso:** Investigación en sistemas operativos y computación embebida.",
+        "code": "MODULE Hola; IMPORT Out; BEGIN Out.String('Hola Oberon'); END Hola.",
+        "lang": "pascal"
+    },
+    "Component Pascal": {
+        "tags": ["Objetos", "BlackBox", "Sistemas"],
+        "desc": "Un refinamiento de Oberon-2 diseñado para la programación basada en componentes.\n\n**Funcionamiento:** Combina la seguridad de Pascal con una flexibilidad similar a Java pero sin máquina virtual pesada.\n\n**Uso:** Software científico y frameworks industriales.",
+        "code": "MODULE Hola; IMPORT StdLog; BEGIN StdLog.String('Hola CP'); END Hola.",
+        "lang": "pascal"
+    },
+    "Eiffel": {
+        "tags": ["OOP", "Diseño por Contrato", "Robustez"],
+        "desc": "Lenguaje orientado a objetos puro que introdujo el concepto de 'Design by Contract'.\n\n**Funcionamiento:** El código incluye precondiciones y postcondiciones que garantizan que el software se comporte exactamente como se definió.\n\n**Uso:** Sistemas financieros y aplicaciones críticas donde el error no es opción.",
+        "code": "class HOLA create make feature make do print(\"Hola Eiffel\") end end",
+        "lang": "eiffel"
+    },
+    "Simula 67": {
+        "tags": ["Origen-OOP", "Simulación", "Histórico"],
+        "desc": "El primer lenguaje en introducir clases, objetos y herencia en 1967.\n\n**Funcionamiento:** Diseñado para simular procesos físicos complejos descomponiéndolos en objetos independientes.\n\n**Uso:** Base teórica de C++, Java y Smalltalk.",
+        "code": "Begin OutText(\"Hola Simula\"); OutImage; End;",
+        "lang": "simula"
+    },
+    "ALGOL 60": {
+        "tags": ["Académico", "Estructurado", "Raíz"],
+        "desc": "El padre de casi todos los lenguajes modernos (C, Pascal, Java).\n\n**Funcionamiento:** Introdujo la estructura de bloques (`begin`...`end`) y el alcance de variables.\n\n**Uso:** Fue el estándar para describir algoritmos en publicaciones científicas por décadas.",
+        "code": "begin print(`Hola ALGOL') end",
+        "lang": "algol"
+    },
+    "ALGOL 68": {
+        "tags": ["Complejo", "Teórico", "Sistemas"],
+        "desc": "Una versión mucho más ambiciosa y compleja de ALGOL 60.\n\n**Funcionamiento:** Introdujo conceptos como la ortogonalidad y estructuras de datos muy avanzadas para su época.\n\n**Uso:** Investigación y desarrollo de sistemas en Europa durante los 70.",
+        "code": "print((\"Hola 68\"))",
+        "lang": "algol"
+    },
+    "BCPL": {
+        "tags": ["Sistemas", "Antecesor-C", "Llaves"],
+        "desc": "Basic Combined Programming Language. Es el lenguaje que introdujo las llaves `{}`.\n\n**Funcionamiento:** Lenguaje sin tipos (todo es una 'palabra' de memoria), lo que lo hacía muy rápido pero peligroso.\n\n**Uso:** Escribir el sistema operativo OS/6 y compiladores.",
+        "code": "GET \"libhdr\" LET start() BE writef(\"Hola BCPL\")",
+        "lang": "bcpl"
+    },
+    "B": {
+        "tags": ["Bell Labs", "Histórico", "Minimalista"],
+        "desc": "Evolución de BCPL y predecesor directo de C.\n\n**Funcionamiento:** Ken Thompson lo diseñó para las primeras máquinas PDP-11. Era un lenguaje interpretado muy compacto.\n\n**Uso:** Primeras versiones de UNIX.",
+        "code": "main() { putchar('hola'); }",
+        "lang": "c"
+    },
+    "K&R C": {
+        "tags": ["Clásico", "UNIX", "Sistemas"],
+        "desc": "La versión original de C descrita por Kernighan y Ritchie.\n\n**Funcionamiento:** Permitió escribir software portable que corría casi tan rápido como el lenguaje ensamblador.\n\n**Uso:** El kernel de UNIX y miles de herramientas de sistema.",
+        "code": "main() { printf(\"hola clasico\\n\"); }",
+        "lang": "c"
+    },
+    "ANSI C (C89/C90)": {
+        "tags": ["Estándar", "Universal", "Sistemas"],
+        "desc": "La primera estandarización formal del lenguaje C.\n\n**Funcionamiento:** Introdujo prototipos de funciones y una biblioteca estándar garantizada en cualquier plataforma.\n\n**Uso:** Estándar industrial para sistemas embebidos por 30 años.",
+        "code": "#include <stdio.h>\nint main(void) { return 0; }",
+        "lang": "c"
+    },
+    "C99": {
+        "tags": ["Moderno", "Numérico", "Sistemas"],
+        "desc": "Actualización de C que añadió tipos booleanos, comentarios de estilo `//` y arrays de longitud variable.\n\n**Funcionamiento:** Mantiene la cercanía al hardware pero con facilidades para el cálculo científico.\n\n**Uso:** Bibliotecas de procesamiento de imagen y video.",
+        "code": "for (int i=0; i<10; i++) { // C99 permite declarar aquí }",
+        "lang": "c"
+    },
+    "C11": {
+        "tags": ["Concurrencia", "Seguridad", "Sistemas"],
+        "desc": "Versión moderna de C que añade soporte nativo para multihilos (threads).\n\n**Funcionamiento:** Incluye macros genéricas y mejoras en la seguridad de la biblioteca estándar.\n\n**Uso:** Software de infraestructura moderna.",
+        "code": "_Generic((x), int: \"es entero\", default: \"otro\")",
+        "lang": "c"
+    },
+    "C++98": {
+        "tags": ["OOP", "Plantillas", "Estándar"],
+        "desc": "La primera versión estandarizada de C++.\n\n**Funcionamiento:** Unificó las clases, la herencia múltiple y la Standard Template Library (STL).\n\n**Uso:** Adobe Reader, Office y grandes motores de bases de datos.",
+        "code": "std::vector<int> v; v.push_back(1);",
+        "lang": "cpp"
+    },
+    "C++11": {
+        "tags": ["Revolución", "Moderno", "Performance"],
+        "desc": "La mayor actualización en la historia de C++.\n\n**Funcionamiento:** Introdujo `auto`, lambdas, punteros inteligentes y semántica de movimiento, transformando el lenguaje.\n\n**Uso:** Chrome, motores de juegos modernos y sistemas de alta frecuencia.",
+        "code": "auto f = [](int x) { return x*x; };",
+        "lang": "cpp"
+    },
+    "C++20": {
+        "tags": ["Conceptos", "Módulos", "Futuro"],
+        "desc": "La versión más reciente y potente de C++.\n\n**Funcionamiento:** Añade 'Concepts' para restringir plantillas y 'Modules' para acelerar la compilación de proyectos gigantes.\n\n**Uso:** El futuro del software de alto rendimiento.",
+        "code": "template<typename T> concept Numero = std::is_arithmetic_v<T>;",
+        "lang": "cpp"
+    },
+    "Z shell (zsh)": {
+        "tags": ["Terminal", "Scripting", "Productividad"],
+        "desc": "Extensión potente de Bash con muchísimas mejoras interactivas.\n\n**Funcionamiento:** Es el shell por defecto en macOS. Ofrece un autocompletado inteligente y manejo de rutas avanzado.\n\n**Uso:** Automatización diaria de desarrolladores y administradores.",
+        "code": "print -l **/*.js",
+        "lang": "bash"
+    },
+    "Fish shell": {
+        "tags": ["Amigable", "Interactivo", "Terminal"],
+        "desc": "Friendly Interactive Shell. Diseñado para funcionar de maravilla sin configurar nada.\n\n**Funcionamiento:** Ofrece sugerencias basadas en el historial mientras escribes.\n\n**Uso:** Usuarios que buscan una terminal moderna y visual.",
+        "code": "echo (pwd)",
+        "lang": "bash"
+    },
+    "PowerShell": {
+        "tags": ["Microsoft", "Objetos", "Administración"],
+        "desc": "Shell de comandos basado en .NET.\n\n**Funcionamiento:** A diferencia de Bash, PowerShell no pasa texto, pasa **objetos** entre comandos.\n\n**Uso:** Administración masiva de servidores Windows y Azure.",
+        "code": "Get-Service | Where-Object {$_.Status -eq 'Running'}",
+        "lang": "powershell"
+    },
+    "Awk": {
+        "tags": ["Unix", "Texto", "Procesamiento"],
+        "desc": "Lenguaje diseñado para procesar datos basados en columnas en archivos de texto.\n\n**Funcionamiento:** Escanea línea por línea buscando patrones y ejecutando acciones sobre los campos encontrados.\n\n**Uso:** Generación de reportes rápidos desde logs de servidor.",
+        "code": "awk '{print $1}' log.txt",
+        "lang": "bash"
+    },
+    "Sed": {
+        "tags": ["Unix", "Stream Editor", "Regex"],
+        "desc": "Editor de flujo que transforma texto de forma automática.\n\n**Funcionamiento:** Utiliza expresiones regulares para buscar y reemplazar texto sin abrir el archivo.\n\n**Uso:** Automatización de cambios masivos en archivos de configuración.",
+        "code": "sed 's/antiguo/nuevo/g' archivo.txt",
+        "lang": "bash"
+    },
+
+    "Haskell": {
+        "tags": ["Funcional", "Puro", "Académico"],
+        "desc": "Lenguaje funcional puramente estático con evaluación perezosa.\n\n**Funcionamiento:** Las funciones no tienen efectos secundarios. El código se parece más a una serie de ecuaciones matemáticas que a instrucciones de ordenador.\n\n**Uso:** Investigación, sistemas de alta seguridad y procesamiento de datos complejo.",
+        "code": "doubleMe x = x + x",
+        "lang": "haskell"
+    },
+    "Erlang": {
+        "tags": ["Concurrencia", "Sistemas", "Telecom"],
+        "desc": "Diseñado por Ericsson para sistemas con una disponibilidad del 99.9999999%.\n\n**Funcionamiento:** Utiliza procesos ligeros aislados que se comunican mediante mensajes, permitiendo que el sistema siga funcionando incluso si un proceso falla.\n\n**Uso:** Sistemas de mensajería (WhatsApp), redes telefónicas y servidores de juegos.",
+        "code": "io:format(\"Hola desde Erlang~n\").",
+        "lang": "erlang"
+    },
+    "OCaml": {
+        "tags": ["Funcional", "Tipado", "Sistemas"],
+        "desc": "Miembro de la familia ML que combina programación funcional, imperativa y orientada a objetos.\n\n**Funcionamiento:** Famoso por su inferencia de tipos y su recolector de basura de alto rendimiento.\n\n**Uso:** Sistemas financieros (Jane Street), análisis de código y herramientas de desarrollo.",
+        "code": "print_endline \"Hola OCaml\";;",
+        "lang": "ocaml"
+    },
+    "Standard ML (SML)": {
+        "tags": ["Teórico", "Funcional", "Estricto"],
+        "desc": "Lenguaje funcional modular con una especificación formal completa.\n\n**Funcionamiento:** Destaca por su sistema de módulos avanzado que permite separar la especificación de la implementación.\n\n**Uso:** Educación universitaria y demostración formal de teoremas.",
+        "code": "val saludo = \"Hola SML\";",
+        "lang": "sml"
+    },
+    "Racket": {
+        "tags": ["Lisp", "Educación", "Macros"],
+        "desc": "Un descendiente de Scheme diseñado para la creación de nuevos lenguajes de programación.\n\n**Funcionamiento:** Proporciona un ecosistema completo para experimentar con sintaxis y semántica mediante un sistema de macros inigualable.\n\n**Uso:** Enseñanza y creación de lenguajes específicos de dominio.",
+        "code": "#lang racket\n(display \"Hola Racket\")",
+        "lang": "scheme"
+    },
+    "Common Lisp": {
+        "tags": ["IA", "Multiparadigma", "Industrial"],
+        "desc": "La versión estandarizada y masiva de Lisp.\n\n**Funcionamiento:** Incluye el Common Lisp Object System (CLOS), uno de los sistemas de objetos más potentes jamás creados.\n\n**Uso:** Desarrollo de aplicaciones de IA complejas y herramientas de diseño asistido.",
+        "code": "(format t \"Hola Lisp\")",
+        "lang": "lisp"
+    },
+    "Clojure": {
+        "tags": ["Lisp", "JVM", "Inmutable"],
+        "desc": "Un Lisp moderno que corre sobre la Java Virtual Machine.\n\n**Funcionamiento:** Se centra en la inmutabilidad y la gestión de la concurrencia de forma simplificada.\n\n**Uso:** Servicios de backend en empresas tecnológicas modernas.",
+        "code": "(println \"Hola Clojure\")",
+        "lang": "clojure"
+    },
+    "Logo": {
+        "tags": ["Educativo", "Gráficos", "Niños"],
+        "desc": "Famoso por su tortuga que dibuja en pantalla.\n\n**Funcionamiento:** En lugar de comandos abstractos, enseña lógica mediante geometría procedimental.\n\n**Uso:** Primer contacto con la programación en escuelas durante décadas.",
+        "code": "forward 100 left 90",
+        "lang": "logo"
+    },
+    "Brainfuck": {
+        "tags": ["Esotérico", "Minimalista", "Extremo"],
+        "desc": "Lenguaje diseñado para ser casi ilegible para los humanos.\n\n**Funcionamiento:** Solo tiene 8 comandos simples que manipulan punteros de memoria.\n\n**Uso:** Desafío mental para programadores y arte conceptual.",
+        "code": "++++++++[>++++[>++>+++>+++>+<<<<-]>+>+>->>+[<]<-]>>.>---.+++++++..+++.>>.<-.<.+++.------.--------.>>+.>++.",
+        "lang": "brainfuck"
+    },
+    "Malbolge": {
+        "tags": ["Esotérico", "Imposible", "Criptográfico"],
+        "desc": "Nombrado así por el octavo círculo del infierno de Dante. Diseñado para ser imposible de programar.\n\n**Funcionamiento:** El código se automodifica según reglas criptográficas cada vez que se ejecuta una instrucción.\n\n**Uso:** Curiosidad teórica (el primer programa que imprimía algo tardó años en escribirse).",
+        "code": "(=<`#9]~6ZY327Uv4(7Xul2Kp(Sstk&Leonm",
+        "lang": "malbolge"
+    },
+    "INTERCAL": {
+        "tags": ["Esotérico", "Sátira", "Humor"],
+        "desc": "Creado como una parodia de los lenguajes de los años 60.\n\n**Funcionamiento:** Incluye modificadores como 'PLEASE'. Si no eres lo suficientemente educado, el compilador se niega a trabajar.\n\n**Uso:** Diversión y crítica a la sintaxis de lenguajes antiguos.",
+        "code": "PLEASE DO ,1 <- #13",
+        "lang": "intercal"
+    },
+    "APL": {
+        "tags": ["Matrices", "Simbólico", "Denso"],
+        "desc": "Utiliza un juego de caracteres único basado en símbolos griegos y matemáticos.\n\n**Funcionamiento:** Es extremadamente potente para operaciones matriciales; una sola línea puede equivaler a cientos de líneas en Java.\n\n**Uso:** Finanzas, seguros y modelado científico.",
+        "code": "⍳10",
+        "lang": "apl"
+    },
+    "J": {
+        "tags": ["Matrices", "ASCII", "Denso"],
+        "desc": "Sucesor de APL que utiliza caracteres ASCII estándar.\n\n**Funcionamiento:** Al igual que APL, se enfoca en la programación funcional y tácita sobre arrays.\n\n**Uso:** Análisis de datos y matemáticas aplicadas.",
+        "code": "+/i.10",
+        "lang": "j"
+    },
+    "Forth": {
+        "tags": ["Pila", "Bajo Nivel", "Sistemas"],
+        "desc": "Basado en el uso intensivo de una pila de datos.\n\n**Funcionamiento:** Utiliza Notación Polaca Inversa. Tú defines 'palabras' nuevas que se añaden al diccionario del lenguaje.\n\n**Uso:** Controladores de hardware y sistemas embebidos ligeros.",
+        "code": ": HOLA .\" Hola\" ;",
+        "lang": "forth"
+    },
+    "PostScript": {
+        "tags": ["Impresoras", "Gráficos", "Stack-based"],
+        "desc": "Aunque parece un formato de archivo, es un lenguaje de programación Turing completo.\n\n**Funcionamiento:** Describe dónde colocar líneas y puntos en una página mediante una pila.\n\n**Uso:** Comunicación interna entre ordenadores e impresoras láser.",
+        "code": "/Courier findfont 12 scalefont setfont",
+        "lang": "postscript"
+    },
+    "SQL (Standard)": {
+        "tags": ["Bases de Datos", "Declarativo", "Universal"],
+        "desc": "Structured Query Language. El estándar para interactuar con datos relacionales.\n\n**Funcionamiento:** No dices 'cómo' buscar los datos, sino 'qué' datos quieres.\n\n**Uso:** Casi cualquier aplicación que guarde información estructurada.",
+        "code": "SELECT * FROM usuarios WHERE edad > 18;",
+        "lang": "sql"
+    },
+    "NoSQL (Aggregations)": {
+        "tags": ["Bases de Datos", "Flexibilidad", "Escalable"],
+        "desc": "Sistemas de bases de datos no relacionales como MongoDB.\n\n**Funcionamiento:** Permite guardar documentos JSON sin un esquema rígido previo.\n\n**Uso:** Big Data, redes sociales y apps con datos muy cambiantes.",
+        "code": "db.users.find({age: {$gt: 18}});",
+        "lang": "javascript"
+    },
+    "GraphQL": {
+        "tags": ["API", "Query", "Frontend"],
+        "desc": "Lenguaje de consulta para APIs creado por Facebook.\n\n**Funcionamiento:** El cliente pide exactamente los campos que necesita, ni uno más, evitando transferencias de datos innecesarias.\n\n**Uso:** Apps móviles modernas y microservicios.",
+        "code": "query { user { name, email } }",
+        "lang": "graphql"
+    },
+    "COBOL (Modern)": {
+        "tags": ["Finanzas", "Legacy", "Mainframe"],
+        "desc": "Versión actualizada del clásico COBOL con soporte para objetos.\n\n**Funcionamiento:** Mantiene la robustez en el procesamiento de archivos planos masivos.\n\n**Uso:** Core bancario mundial.",
+        "code": "IDENTIFICATION DIVISION. PROGRAM-ID. HELLO.",
+        "lang": "cobol"
+    },
+    "RPG (IBM)": {
+        "tags": ["Mainframe", "IBM", "Empresarial"],
+        "desc": "Report Program Generator. Un veterano del mundo empresarial de IBM.\n\n**Funcionamiento:** Evolucionó de un sistema basado en columnas a un lenguaje moderno de formato libre.\n\n**Uso:** Gestión de inventarios y logística en sistemas AS/400.",
+        "code": "dcl-s saludo char(10) inz('Hola');",
+        "lang": "rpg"
+    },
+
+    "Perl 6 (Raku)": {
+        "tags": ["Scripting", "Multiparadigma", "Regex"],
+        "desc": "El sucesor de Perl, rediseñado para ser un lenguaje para los próximos 100 años.\n\n**Funcionamiento:** Introduce un sistema de tipos avanzado y una gramática extremadamente flexible que permite modificar el lenguaje sobre la marcha.\n\n**Uso:** Procesamiento de texto complejo y administración de sistemas.",
+        "code": "say \"Hola Raku\";",
+        "lang": "perl"
+    },
+    "Tcl": {
+        "tags": ["Scripting", "Embeddable", "Unix"],
+        "desc": "Tool Command Language. Diseñado para ser simple y fácil de integrar en otras aplicaciones.\n\n**Funcionamiento:** Todo es una cadena de texto. Es famoso por su extensión gráfica Tk.\n\n**Uso:** Automatización de pruebas de hardware y creación de interfaces rápidas.",
+        "code": "puts \"Hola Tcl\"",
+        "lang": "tcl"
+    },
+    "Smalltalk-80": {
+        "tags": ["Objetos", "Histórico", "Entorno"],
+        "desc": "La versión definitiva del lenguaje que definió la programación orientada a objetos.\n\n**Funcionamiento:** No hay distinción entre el lenguaje y el sistema operativo; todo es un objeto vivo que responde a mensajes.\n\n**Uso:** Investigación en interfaces de usuario y sistemas dinámicos.",
+        "code": "Transcript show: 'Hola de nuevo'.",
+        "lang": "smalltalk"
+    },
+    "Self": {
+        "tags": ["Prototipos", "Investigación", "OOP"],
+        "desc": "Un dialecto de Smalltalk que eliminó las clases en favor de los 'prototipos'.\n\n**Funcionamiento:** Los objetos se crean clonando otros objetos existentes, un concepto que inspiró directamente a JavaScript.\n\n**Uso:** Investigación académica en máquinas virtuales.",
+        "code": "('Hola Self' printLine)",
+        "lang": "smalltalk"
+    },
+    "NewtonScript": {
+        "tags": ["Apple", "PDA", "Prototipos"],
+        "desc": "El lenguaje diseñado para el Apple Newton, precursor del iPad.\n\n**Funcionamiento:** Optimizado para dispositivos con muy poca memoria, utilizando herencia basada en prototipos y almacenamiento comprimido.\n\n**Uso:** Apps para la primera generación de asistentes personales de Apple.",
+        "code": "base.label := \"Hola Newton\";",
+        "lang": "javascript"
+    },
+    "Hy": {
+        "tags": ["Lisp", "Python", "Híbrido"],
+        "desc": "Un dialecto de Lisp que se convierte en árboles de sintaxis abstracta de Python.\n\n**Funcionamiento:** Permite usar la potencia de las macros de Lisp pero accediendo a toda la biblioteca de Python.\n\n**Uso:** Desarrolladores que aman Lisp pero necesitan el ecosistema de Python.",
+        "code": "(print \"Hola Hy\")",
+        "lang": "lisp"
+    },
+    "Ems": {
+        "tags": ["Esotérico", "Emoji", "Moderno"],
+        "desc": "Un lenguaje experimental donde los comandos son exclusivamente emojis.\n\n**Funcionamiento:** Mapea iconos visuales a operaciones lógicas básicas.\n\n**Uso:** Experimentación visual y humor en programación.",
+        "code": "😀 \"Hola\"",
+        "lang": "javascript"
+    },
+    "Chef": {
+        "tags": ["Esotérico", "Recetas", "Humor"],
+        "desc": "Lenguaje donde los programas parecen recetas de cocina.\n\n**Funcionamiento:** Los ingredientes son variables y las instrucciones de mezcla son operaciones matemáticas.\n\n**Uso:** Crear código que se puede leer como una mousse de chocolate.",
+        "code": "Put ingredients into mixing bowl.",
+        "lang": "javascript"
+    },
+    "Shakespeare": {
+        "tags": ["Esotérico", "Teatro", "Literatura"],
+        "desc": "Lenguaje diseñado para que el código parezca una obra de teatro de William Shakespeare.\n\n**Funcionamiento:** Los personajes son variables que conversan entre sí para cambiar sus valores.\n\n**Uso:** Arte digital y retos de programación.",
+        "code": "Romeo: You are as lovely as a summer's day.",
+        "lang": "javascript"
+    },
+    "Rexx": {
+        "tags": ["IBM", "Scripting", "Mainframe"],
+        "desc": "Restructured Executor Language. Diseñado para ser fácil de leer y escribir.\n\n**Funcionamiento:** Muy popular en sistemas IBM para automatizar tareas complejas de sistema.\n\n**Uso:** Scripts en OS/2 y sistemas de almacenamiento masivo.",
+        "code": "say \"Hola Rexx\"",
+        "lang": "rexx"
+    },
+    "OpenEdge ABL (Progress)": {
+        "tags": ["Empresarial", "Bases de Datos", "4GL"],
+        "desc": "Lenguaje de cuarta generación orientado a procesos de negocio.\n\n**Funcionamiento:** Integra profundamente el manejo de la interfaz con el acceso a la base de datos relacional.\n\n**Uso:** ERPs y sistemas de gestión de inventarios.",
+        "code": "DISPLAY \"Hola Progress\" WITH FRAME F.",
+        "lang": "openedge"
+    },
+    "XQuery": {
+        "tags": ["XML", "Query", "Datos"],
+        "desc": "Diseñado para consultar y transformar colecciones de datos en formato XML.\n\n**Funcionamiento:** Es para el XML lo que el SQL es para las bases de datos relacionales.\n\n**Uso:** Gestión de documentos técnicos y bases de datos XML.",
+        "code": "for $x in doc(\"db.xml\") return $x",
+        "lang": "xquery"
+    },
+    "XSLT": {
+        "tags": ["XML", "Transformación", "Funcional"],
+        "desc": "Lenguaje basado en reglas para transformar documentos XML en otros formatos (HTML, PDF, etc.).\n\n**Funcionamiento:** Utiliza plantillas que coinciden con patrones en el documento original.\n\n**Uso:** Publicación digital y transferencia de datos entre sistemas.",
+        "code": "<xsl:template match=\"/\">",
+        "lang": "xml"
+    },
+    "Inform 7": {
+        "tags": ["Narrativa", "IA", "Ficción"],
+        "desc": "Lenguaje para crear aventuras de texto que utiliza una sintaxis de lenguaje natural.\n\n**Funcionamiento:** Escribes frases en inglés que el compilador traduce a lógica de juego compleja.\n\n**Uso:** Creación de literatura interactiva y videojuegos de texto.",
+        "code": "The Kitchen is a room. The apple is in the kitchen.",
+        "lang": "inform7"
+    },
+    "VHDL-AMS": {
+        "tags": ["Hardware", "Analógico", "Simulación"],
+        "desc": "Extensión de VHDL para sistemas de señal mixta (digital y analógica).\n\n**Funcionamiento:** Permite modelar el comportamiento eléctrico físico junto con la lógica de bits.\n\n**Uso:** Diseño de chips para sensores y comunicaciones inalámbricas.",
+        "code": "quantity v across i through n1 to n2;",
+        "lang": "vhdl"
+    },
+    "SystemVerilog": {
+        "tags": ["Hardware", "Verificación", "Chips"],
+        "desc": "Evolución de Verilog que añade capacidades de programación orientada a objetos para testeo.\n\n**Funcionamiento:** Permite simular el comportamiento de un procesador antes de fabricarlo físicamente.\n\n**Uso:** Verificación de hardware de alto nivel en Intel o NVIDIA.",
+        "code": "initial begin assert(data == 1); end",
+        "lang": "verilog"
+    },
+    "Lustre": {
+        "tags": ["Síncrono", "Crítico", "Seguridad"],
+        "desc": "Lenguaje declarativo para sistemas reactivos de tiempo real.\n\n**Funcionamiento:** Se basa en flujos de datos que se ejecutan en pasos de tiempo discretos.\n\n**Uso:** Control de plantas nucleares y sistemas de vuelo de Airbus.",
+        "code": "node hola(i:bool) returns (o:bool); let o = i; tel",
+        "lang": "lustre"
+    },
+    "Esterel": {
+        "tags": ["Síncrono", "Hardware", "Control"],
+        "desc": "Diseñado para controlar hardware que responde a eventos externos inmediatos.\n\n**Funcionamiento:** Trata el tiempo de forma lógica, asegurando que las respuestas sean instantáneas en la simulación.\n\n**Uso:** Sistemas de frenado y aviónica.",
+        "code": "module Saludo: output HOLA; emit HOLA end module",
+        "lang": "esterel"
+    },
+    "LabVIEW (G)": {
+        "tags": ["Visual", "Ingeniería", "Instrumentación"],
+        "desc": "Lenguaje de programación gráfica basado en el flujo de datos.\n\n**Funcionamiento:** Conectas iconos mediante cables para representar el movimiento de la información.\n\n**Uso:** Control de laboratorios, pruebas de motores y adquisición de datos científicos.",
+        "code": "[Diagrama de bloques visual]",
+        "lang": "labview"
+    },
+    "OpenSCAD": {
+        "tags": ["3D", "CAD", "Código"],
+        "desc": "El lenguaje de los programadores para el diseño 3D y la impresión 3D.\n\n**Funcionamiento:** Defines geometrías mediante funciones matemáticas y transformaciones de código en lugar de modelar a mano.\n\n**Uso:** Creación de piezas mecánicas precisas e imprimibles.",
+        "code": "cube([10, 20, 30]); sphere(r=5);",
+        "lang": "openscad"
+    },
+    "GML (GameMaker Language)": {
+        "tags": ["Juegos", "2D", "Scripting"],
+        "desc": "Lenguaje propietario utilizado en GameMaker Studio.\n\n**Funcionamiento:** Combina una sintaxis parecida a C con funciones específicas para el manejo de sprites, colisiones y eventos de juego.\n\n**Uso:** Juegos indie famosos como 'Undertale' o 'Hyper Light Drifter'.",
+        "code": "if (keyboard_check(vk_space)) { instance_create(x, y, obj_bullet); }",
+        "lang": "javascript"
+    },
+    "GDScript": {
+        "tags": ["Godot", "Juegos", "Python-like"],
+        "desc": "Lenguaje de alto nivel diseñado específicamente para el motor Godot.\n\n**Funcionamiento:** Muy similar a Python pero optimizado para la arquitectura de nodos y escenas de Godot.\n\n**Uso:** Desarrollo de videojuegos 2D y 3D de código abierto.",
+        "code": "func _ready():\n    print(\"Hola Godot\")",
+        "lang": "python"
+    },
+    "UnrealScript": {
+        "tags": ["Unreal Engine", "Legacy", "Juegos"],
+        "desc": "El lenguaje que impulsó las primeras versiones de Unreal Engine.\n\n**Funcionamiento:** Orientado a objetos y diseñado para manejar la lógica de personajes y armas.\n\n**Uso:** Juegos clásicos como Deus Ex y las primeras versiones de Gears of War.",
+        "code": "class Hello extends Actor; event PostBeginPlay() { Log(\"Hello\"); }",
+        "lang": "cpp"
+    },
+    "HLSL / GLSL": {
+        "tags": ["Shaders", "GPU", "Gráficos"],
+        "desc": "High-Level Shading Language. Se utiliza para programar directamente en la tarjeta gráfica.\n\n**Funcionamiento:** Calcula el color de cada píxel o la posición de cada vértice en tiempo real.\n\n**Uso:** Efectos visuales, iluminación dinámica y post-procesado en juegos.",
+        "code": "void main() { gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0); }",
+        "lang": "cpp"
+    },
+    "C# (Unity)": {
+        "tags": ["Juegos", ".NET", "Multiplataforma"],
+        "desc": "El uso de C# dentro del ecosistema de Unity.\n\n**Funcionamiento:** Permite programar comportamientos complejos mediante scripts que se adjuntan a objetos en 3D.\n\n**Uso:** La gran mayoría de juegos móviles y muchos títulos de consola.",
+        "code": "void Update() { transform.Rotate(Vector3.up * Time.deltaTime); }",
+        "lang": "csharp"
+    },
+    "Terraform (HCL)": {
+        "tags": ["Infraestructura", "Cloud", "DevOps"],
+        "desc": "HashiCorp Configuration Language. Se usa para definir 'Infraestructura como Código'.\n\n**Funcionamiento:** Defines tus servidores y redes en archivos de texto y Terraform se encarga de crearlos en AWS o Azure.\n\n**Uso:** Automatización de centros de datos en la nube.",
+        "code": "resource \"aws_instance\" \"web\" { ami = \"ami-12345\" }",
+        "lang": "hcl"
+    },
+    "Pulumi": {
+        "tags": ["Cloud", "DevOps", "Infraestructura"],
+        "desc": "Permite definir infraestructura usando lenguajes generales (JS, Python, Go).\n\n**Funcionamiento:** En lugar de un lenguaje nuevo, usas el código que ya conoces para desplegar recursos en la nube.\n\n**Uso:** Gestión moderna de servicios Cloud.",
+        "code": "const bucket = new aws.s3.Bucket(\"my-bucket\");",
+        "lang": "javascript"
+    },
+    "ActionScript 3": {
+        "tags": ["Flash", "Legacy", "Web"],
+        "desc": "La versión más potente de ActionScript, basada en objetos reales.\n\n**Funcionamiento:** Ejecutado por la AVM2, permitía aplicaciones web muy complejas antes de la llegada de HTML5.\n\n**Uso:** Juegos de navegador y reproductores de video clásicos.",
+        "code": "var t:Timer = new Timer(1000); t.start();",
+        "lang": "actionscript"
+    },
+    "Processing": {
+        "tags": ["Arte", "Visual", "Java-based"],
+        "desc": "Diseñado para artistas y diseñadores visuales.\n\n**Funcionamiento:** Facilita la creación de gráficos generativos y animaciones mediante código sencillo.\n\n**Uso:** Instalaciones artísticas digitales y visualización de datos creativa.",
+        "code": "void draw() { ellipse(50, 50, 80, 80); }",
+        "lang": "java"
+    },
+    "P5.js": {
+        "tags": ["Web", "Arte", "JavaScript"],
+        "desc": "La evolución de Processing para el navegador.\n\n**Funcionamiento:** Traslada los conceptos de dibujo de Processing al lienzo (Canvas) de HTML5.\n\n**Uso:** Arte interactivo en sitios web.",
+        "code": "function setup() { createCanvas(400, 400); }",
+        "lang": "javascript"
+    },
+    "OpenPolicyAgent (Rego)": {
+        "tags": ["Seguridad", "Políticas", "Cloud"],
+        "desc": "Lenguaje para definir políticas de acceso y seguridad de forma declarativa.\n\n**Funcionamiento:** Permite consultar datos y decidir si una acción está permitida o no.\n\n**Uso:** Control de acceso en Kubernetes y APIs.",
+        "code": "allow { input.user == \"admin\" }",
+        "lang": "rego"
+    },
+    "Solidity (EVM)": {
+        "tags": ["Blockchain", "Web3", "Ethereum"],
+        "desc": "Lenguaje de alto nivel para implementar contratos inteligentes.\n\n**Funcionamiento:** Se compila a bytecode que se almacena y ejecuta en la cadena de bloques.\n\n**Uso:** NFTs, DeFi y Organizaciones Autónomas (DAOs).",
+        "code": "function set(uint x) public { storedData = x; }",
+        "lang": "solidity"
+    },
+    "Vyper": {
+        "tags": ["Blockchain", "Seguro", "Python-like"],
+        "desc": "Alternativa a Solidity con sintaxis de Python diseñada para ser más segura.\n\n**Funcionamiento:** Elimina características peligrosas de Solidity para reducir los vectores de ataque.\n\n**Uso:** Contratos inteligentes críticos.",
+        "code": "storedData: public(uint256)",
+        "lang": "python"
+    },
+    "Move": {
+        "tags": ["Blockchain", "Seguro", "Meta"],
+        "desc": "Lenguaje creado por Meta (Facebook) para su proyecto de blockchain.\n\n**Funcionamiento:** Trata los activos digitales como 'recursos' que no pueden ser copiados ni borrados accidentalmente.\n\n**Uso:** Blockchains como Aptos y Sui.",
+        "code": "public fun publish(res: Resource) { ... }",
+        "lang": "rust"
+    },
+    "Graphviz (DOT)": {
+        "tags": ["Grafos", "Visualización", "Diagramas"],
+        "desc": "Lenguaje para describir diagramas de nodos y conexiones.\n\n**Funcionamiento:** Tú defines las relaciones y la herramienta calcula automáticamente la mejor posición de los elementos.\n\n**Uso:** Documentación técnica y visualización de redes.",
+        "code": "digraph G { A -> B; B -> C; }",
+        "lang": "dot"
+    },
+    "Mermaid.js": {
+        "tags": ["Diagramas", "Markdown", "Documentación"],
+        "desc": "Permite crear diagramas de flujo y de secuencia usando texto simple.\n\n**Funcionamiento:** Se renderiza directamente en navegadores o editores de Markdown.\n\n**Uso:** Documentación en GitHub y herramientas de Notion.",
+        "code": "graph TD; A-->B;",
+        "lang": "mermaid"
+    },
+    "Gherkin": {
+        "tags": ["Pruebas", "BDD", "Humano"],
+        "desc": "Lenguaje de negocios para definir el comportamiento de una app en lenguaje natural.\n\n**Funcionamiento:** Utiliza palabras como 'Given', 'When' y 'Then' para que los clientes entiendan los tests.\n\n**Uso:** Desarrollo orientado al comportamiento (Cucumber).",
+        "code": "Scenario: Login exitoso Given el usuario esta en home",
+        "lang": "gherkin"
+    },
+    "Kusto (KQL)": {
+        "tags": ["Logs", "Azure", "Análisis"],
+        "desc": "Lenguaje de consulta de Microsoft para analizar grandes volúmenes de datos de registro.\n\n**Funcionamiento:** Basado en una sintaxis de tuberías (pipes) similar a Bash.\n\n**Uso:** Monitorización en Azure Monitor y Sentinel.",
+        "code": "Logs | where Level == 'Error' | count",
+        "lang": "kusto"
+    },
+    "PromQL": {
+        "tags": ["Métricas", "Prometheus", "DevOps"],
+        "desc": "Lenguaje de consulta de Prometheus para series temporales.\n\n**Funcionamiento:** Permite agregar y filtrar métricas de rendimiento en tiempo real.\n\n**Uso:** Monitorización de servidores y contenedores.",
+        "code": "rate(http_requests_total[5m])",
+        "lang": "promql"
+    },
+    "Nix": {
+        "tags": ["Configuración", "Paquetes", "Funcional"],
+        "desc": "Lenguaje funcional para gestionar paquetes y configuraciones de sistema.\n\n**Funcionamiento:** Garantiza que las instalaciones sean reproducibles y no entren en conflicto.\n\n**Uso:** NixOS y entornos de desarrollo aislados.",
+        "code": "{ pkgs ? import <nixpkgs> {} }: pkgs.mkShell { ... }",
+        "lang": "nix"
+    }
+
+

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevKiPedia | La Enciclopedia Universal de Programación</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --accent: #a855f7;
+            --bg: #0b0f19;
+            --surface: #161b2c;
+            --border: #2d334a;
+            --text-title: #ffffff;
+            --text-body: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-body);
+            margin: 0;
+            line-height: 1.5;
+        }
+        .nav {
+            background: rgba(11, 15, 25, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            color: white;
+        }
+        .logo span {
+            color: var(--primary);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .hero h1 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .search-wrapper {
+            position: relative;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        #search {
+            width: 100%;
+            padding: 16px 28px;
+            border-radius: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: white;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            outline: none;
+            transition: all 0.3s;
+            box-sizing: border-box;
+        }
+        #search:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            transition: transform 0.3s ease, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+        }
+        .card h2 {
+            margin: 0 0 12px 0;
+            color: white;
+            font-size: 1.5rem;
+        }
+        .tags {
+            margin-bottom: 18px;
+        }
+        .tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            margin-right: 8px;
+            text-transform: uppercase;
+        }
+        .description {
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            color: #cbd5e1;
+            flex-grow: 1;
+        }
+        pre {
+            background: #000;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        code { font-family: 'Monaco', 'Consolas', monospace; color: #f8fafc; }
+        .footer-info { font-size: 0.8rem; opacity: 0.6; }
+        .no-results {
+            text-align: center;
+            grid-column: 1 / -1;
+            padding: 50px;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="nav">
+    <div class="logo">DevKi<span>Pedia</span></div>
+    <div class="footer-info" id="count">Cargando base de datos...</div>
+</nav>
+
+<div class="container">
+    <div class="hero">
+        <h1>Conocimiento Binario</h1>
+        <p>Explora la historia, sintaxis y uso de MES lenguajes indexados.</p>
+        <div class="search-wrapper">
+            <input type="text" id="search" placeholder="Busca por nombre, uso o etiqueta (ej: IA, Web, Apple)...">
+        </div>
+    </div>
+
+    <div id="main-grid" class="grid"></div>
+</div>
+
+<script>
+    let db = {};
+
+    // Función para cargar los datos desde la subcarpeta database
+    async function loadDatabase() {
+        try {
+            const response = await fetch('database/lenguajes.json');
+            if (!response.ok) throw new Error('No se pudo cargar el archivo JSON');
+            
+            db = await response.json();
+            const total = Object.keys(db).length;
+            document.getElementById('count').innerText = `${total} Lenguajes Disponibles`;
+            render(db);
+        } catch (err) {
+            console.error("Error en DevKiPedia:", err);
+            document.getElementById('main-grid').innerHTML = `
+                <div class="no-results">
+                    <p>Error: No se pudo cargar la base de datos.</p>
+                    <small>Asegúrate de ejecutar esto desde un servidor local y que el archivo esté en DevKiPedia/database/lenguajes.json</small>
+                </div>`;
+        }
+    }
+
+    // Función para renderizar las tarjetas en el grid
+    function render(items) {
+        const grid = document.getElementById('main-grid');
+        grid.innerHTML = '';
+        
+        const keys = Object.keys(items);
+        if (keys.length === 0) {
+            grid.innerHTML = '<div class="no-results">No se encontraron coincidencias en DevKiPedia.</div>';
+            return;
+        }
+
+        keys.forEach(name => {
+            const data = items[name];
+            const card = document.createElement('div');
+            card.className = 'card';
+            
+            const tagsHTML = data.tags.map(t => `<span class="tag">${t}</span>`).join('');
+            
+            card.innerHTML = `
+                <h2>${name}</h2>
+                <div class="tags">${tagsHTML}</div>
+                <div class="description">${data.desc.replace(/\n/g, '<br>')}</div>
+                <strong>Ejemplo de código:</strong>
+                <pre><code>${escapeHTML(data.code)}</code></pre>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    // Buscador en tiempo real por nombre y etiquetas
+    document.getElementById('search').addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        const filtered = {};
+        
+        for (const [name, data] of Object.entries(db)) {
+            const matchName = name.toLowerCase().includes(query);
+            const matchTags = data.tags.some(t => t.toLowerCase().includes(query));
+            const matchDesc = data.desc.toLowerCase().includes(query);
+
+            if (matchName || matchTags || matchDesc) {
+                filtered[name] = data;
+            }
+        }
+        render(filtered);
+    });
+
+    // Utilidad para evitar que el código rompa el HTML
+    function escapeHTML(str) {
+        return str.replace(/[&<>"']/g, m => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+    }
+
+    // Iniciar la aplicación
+    loadDatabase();
+</script>
+
+</body>
+</html>
