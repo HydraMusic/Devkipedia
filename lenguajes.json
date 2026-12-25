@@ -166,8 +166,7 @@
         "desc": "El único lenguaje que el procesador entiende realmente: ceros y unos.\n\n**Funcionamiento:** Representa estados de voltaje (encendido/apagado) en los transistores.\n\n**Uso:** Es el destino final de todos los lenguajes.",
         "code": "01001000 01101111 01101100 01100001",
         "lang": "binary"
-    }
-},
+    },
 
     "Modula-2": {
         "tags": ["Sistemas", "Estructurado", "Histórico"],
@@ -657,5 +656,4 @@
         "code": "{ pkgs ? import <nixpkgs> {} }: pkgs.mkShell { ... }",
         "lang": "nix"
     }
-
-
+}
